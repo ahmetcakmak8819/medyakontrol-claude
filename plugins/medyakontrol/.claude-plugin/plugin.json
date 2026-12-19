@@ -1,0 +1,8 @@
+{
+  "name": "medyakontrol",
+  "version": "1.7.3",
+  "description": "Medya Kontrol ziyaretçi ölçümünü projeye kurar (imza doğrulamalı), kurulumu denetleyip düzeltir ve istatistikleri yapay zeka bağlantısıyla (MCP) raporlar; Medya Kontrol'ün kendisinde bulduğu hatayı kullanıcının onayıyla geliştiriciye bildirir.",
+  "author": { "name": "Medya Kontrol", "url": "https://medyakontrol.com" },
+  "homepage": "https://medyakontrol.com/#yapay-zeka",
+  "keywords": ["analytics", "kvkk", "gdpr", "ziyaretci", "istatistik", "mcp", "php"]
+}

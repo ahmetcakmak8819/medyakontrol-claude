@@ -1,0 +1,12 @@
+{
+  "name": "medyakontrol",
+  "owner": { "name": "Medya Kontrol", "email": "guvenlik@medyakontrol.com" },
+  "metadata": { "description": "Medya Kontrol — sitenin kendi sunucusunda, KVKK uyumlu ziyaretçi ölçümü: yapay zeka ile kurulum, doğrulama ve raporlama." },
+  "plugins": [
+    {
+      "name": "medyakontrol",
+      "source": "./plugins/medyakontrol",
+      "description": "Medya Kontrol'ü projeye kurar, kurulumu doğrular ve ziyaretçi istatistiklerini MCP ile raporlar."
+    }
+  ]
+}
