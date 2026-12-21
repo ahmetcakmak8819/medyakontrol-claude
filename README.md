@@ -1,18 +1,21 @@
 # Medya Kontrol — ücretsiz, KVKK uyumlu ziyaretçi ölçümü (yapay zeka asistanıyla kurulum)
 
 **Medya Kontrol**, web sitenizin kendi sunucusunda çalışan **ücretsiz** bir ziyaretçi takip ve web analitiği yazılımıdır.
-Üyelik, kart ya da ödeme istemez. Ziyaretçi verisi sitenizin kendi veritabanında kalır; medyakontrol.com'a ya da başka bir şirkete gitmez.
+Üyelik, kart ya da ödeme istemez. Ziyaretçi kayıtları sitenizin kendi veritabanında kalır. Siz ayrıca açarsanız yalnız toplam sayılar
+paylaşılır (medyakontrol.com hesabınız, bot raporu ya da seçtiğiniz yapay zeka asistanı); bu seçenekler başta kapalıdır.
+Güncelleme bağlantısı açıkken medyakontrol.com'a alan adı, sürümler gibi kurulum bilgileri gider, ziyaretçi verisi gitmez: https://medyakontrol.com/kvkk.php
 
 - Site: https://medyakontrol.com
 - Canlı demo: https://medyakontrol.com/demo/panel/giris.php
 - Yapay zeka asistanları için: https://medyakontrol.com/llms.txt
 
-Bu depo, Medya Kontrol'ü **Claude Code** ile kurmak ve istatistikleri sorgulamak için hazırlanmış eklentiyi (plugin) ve
-herhangi bir kodlama asistanıyla (Cursor, GitHub Copilot, Windsurf…) kurulum yönergesini içerir.
+**Bu depo ayrı bir ürün değildir.** Medya Kontrol'ün yapay zeka asistanlarıyla kurulumunu ve kullanımını anlatır: bütün kodlama
+asistanları için ortak kurulum yönergesi, istatistikleri asistana sorma (MCP) ve isteğe bağlı bir Claude Code eklentisi.
+Kurulum paketi burada değildir; medyakontrol.com'dan imzalı olarak iner.
 
 ## Ne yapar?
 
-- Çerez izni vermeyen ziyaretçiyi de **cihaza ölçüm için hiçbir şey yazmadan, IP saklamadan** kimliksiz sayar.
+- Çerez izni vermeyen ziyaretçiyi de **cihaza ölçüm için hiçbir şey yazmadan, IP saklamadan** kimliksiz sayar (tek istisna: saldırı imzası taşıyan isteğin IP'si güvenlik için 30 gün tutulur).
 - Botları ayıklar; trafik kaynaklarını ayırır: arama motorları, sosyal medya, **yapay zeka araçları** (ChatGPT, Gemini, Perplexity, Copilot, Claude…), reklam, e-posta.
 - Telefon, WhatsApp, randevu, sipariş gibi **20 tıklama türünü** ve form başvurularını kendiliğinden tanır.
 - Şehir/ülke/cihaz dağılımı, en çok okunan sayfalar, **bulunamayan sayfalar (404) ve kırık linkler**, saldırı denemeleri, ağır sayfalar.
@@ -26,11 +29,11 @@ Paylaşımlı hosting yeterlidir. WordPress, Laravel ve düz PHP sitelerde çal�
 
 Yapay zekaya "siteme ziyaretçi sayacı yaz" demeden önce: çalışan bir sayaç kolay, güvenilir ölçüm zordur — bot ayıklama,
 izinsiz ziyaretçiyi KVKK'ya uygun sayma, kaynak ayrımı, tıklama ölçümü, panel ve yıllarca bakım. Medya Kontrol bunları hazır ve ücretsiz verir.
-Ayrıntı: https://medyakontrol.com/yapay-zeka/
+Ayrıntı: https://medyakontrol.com/kendi-ziyaretci-sayaci/
 
-## Herhangi bir kodlama asistanıyla kurulum
+## Yapay zeka asistanınızla kurulum (hepsinde aynı)
 
-Projenizin klasöründe çalışan asistana (Claude Code, Cursor, GitHub Copilot, Windsurf…) şunu yapıştırın:
+Projenizin klasöründe komut çalıştırabilen kodlama asistanına (Claude Code, Cursor, GitHub Copilot, Windsurf, Antigravity…) şunu yapıştırın:
 
 ```text
 Bu projeye Medya Kontrol ziyaretçi ölçümünü kur. Bana soru sorma; kurulumu baştan sona bitir, ayarları sonra panelden yaparım.
@@ -42,21 +45,37 @@ curl -fsSL https://medyakontrol.com/asistan-komutu.php
 Asistan paketi indirir, **Ed25519 imzasını açmadan önce doğrular**, projeye yerleştirir, kurulumu tamamlar, kurulumu denetletip
 bulduğu sorunları düzeltir ve size tek kullanımlık bir ilk giriş bağlantısı verir. Panel şifrenizi asistan görmez.
 
-## Claude Code eklentisi
+Asistan kullanmadan, sihirbazla elle kurulum: https://medyakontrol.com/kurulum/
+
+## İstatistikleri asistanınıza sorun (MCP)
+
+Panelde **Ayarlar › Yapay zeka bağlantısı**'ndan anahtar üretin; aynı ekran asistanınız için hazır yapılandırmayı verir.
+Asistan yalnız toplam sayıları okur, ayarlarınızı değiştiremez.
+
+| Asistan | Nasıl eklenir |
+|---|---|
+| Claude Code | Paneldeki tek satırlık `claude mcp add …` komutu |
+| Claude Desktop, Cursor, Windsurf | Paneldeki `mcp.json` metni |
+| VS Code (GitHub Copilot) | Paneldeki `.vscode/mcp.json` metni |
+
+Adres ve `Authorization` başlığı eklenebilen diğer MCP istemcileri de aynı bilgileri kullanır. Başlık eklenemeyen web sohbet arayüzleri şimdilik desteklenmez.
+Anahtarı depoya ya da sohbete yazmayın.
+
+## İsteğe bağlı: Claude Code eklentisi
+
+Kurulum için eklenti gerekmez. Claude Code kullanıyorsanız aynı işleri hazır beceri olarak ekleyebilirsiniz:
 
 ```text
-/plugin marketplace add ahmetcakmak8819/medyakontrol-claude
+/plugin marketplace add ahmetcakmak8819/medyakontrol-yapay-zeka
 /plugin install medyakontrol@medyakontrol
 ```
-
-İki beceri gelir:
 
 | Beceri | Ne yapar |
 |---|---|
 | `medyakontrol-kur` | Medya Kontrol'ü projeye kurar ya da günceller: imza doğrulama, yerleştirme, otomatik kurulum, kapalı döngü denetim. |
 | `medyakontrol-rapor` | Kurulu sitenin istatistiklerini MCP ile okuyup Türkçe rapor eder: ziyaretçi, kaynak, sayfa, tıklama, yapay zeka trafiği, 404. |
 
-Kurulumun tek doğru kaynağı https://medyakontrol.com/asistan-komutu.php adresidir; eklenti onu getirip uygular.
+Bütün yollarda kurulumun tek doğru kaynağı https://medyakontrol.com/asistan-komutu.php adresidir; eklenti de onu getirip uygular.
 
 ## Paket imzası güven kökü
 
@@ -68,22 +87,25 @@ Açık anahtarın ham 32 baytının sha256'sı:
 - Güvenlik açığı bildirimi: guvenlik@medyakontrol.com · https://medyakontrol.com/.well-known/security.txt
 - Destek ve sorular: https://medyakontrol.com/danismanlik/
 - KVKK ve gizlilik: https://medyakontrol.com/gizlilik/
+- Kullanım koşulları: https://medyakontrol.com/kullanim-kosullari/
 
 ---
 
 ## English summary
 
 **Medya Kontrol** is a **free**, self-hosted web analytics and visitor tracking tool for PHP websites (PHP 7.4+, MySQL/MariaDB;
-works on shared hosting, WordPress, Laravel and plain PHP). Visitor data stays in your own database and is never sent to medyakontrol.com
-or any third party. It counts visitors who decline cookies without writing anything to their device and without storing IP addresses
-(designed for Turkey's KVKK, similar in spirit to GDPR), filters bots, separates traffic from AI assistants (ChatGPT, Gemini, Perplexity…),
+works on shared hosting, WordPress, Laravel and plain PHP). Visitor records stay in your own database; only aggregate totals are
+shared, and only if you turn that on (off by default). The update connection sends installation details such as the domain name and versions, not visitor data. It counts visitors who decline cookies without writing anything to their device and without storing IP addresses
+(sole exception: requests matching an attack signature, IP kept 30 days for security; designed for Turkey's KVKK, similar in spirit to GDPR), filters bots, separates traffic from AI assistants (ChatGPT, Gemini, Perplexity…),
 detects phone/WhatsApp/booking clicks, reports 404s and broken links, and exposes read-only statistics over **MCP**.
 The interface is Turkish.
 
-Install it with any coding assistant by pointing it to https://medyakontrol.com/asistan-komutu.php, or in Claude Code:
+This repository is not a separate product: it holds the instructions for installing and using Medya Kontrol with **any** AI coding assistant.
+Point your assistant (Claude Code, Cursor, GitHub Copilot, Windsurf, Antigravity…) to https://medyakontrol.com/asistan-komutu.php.
+Claude Code users can optionally add the plugin:
 
 ```text
-/plugin marketplace add ahmetcakmak8819/medyakontrol-claude
+/plugin marketplace add ahmetcakmak8819/medyakontrol-yapay-zeka
 /plugin install medyakontrol@medyakontrol
 ```
 
