@@ -1,13 +1,19 @@
 # Medya Kontrol — ücretsiz, KVKK uyumlu ziyaretçi ölçümü (yapay zeka asistanıyla kurulum)
 
+<p align="center">
+  🌐 <a href="https://medyakontrol.com">medyakontrol.com</a> ·
+  🎮 <a href="https://medyakontrol.com/demo/panel/giris.php">Canlı demo</a> ·
+  🤖 <a href="https://medyakontrol.com/yapay-zeka/">Yapay zeka ile kurulum</a> ·
+  🛠️ <a href="https://medyakontrol.com/kurulum/">Elle kurulum</a> ·
+  🐞 <a href="https://medyakontrol.com/hata-bildirimi/">Hata bildirimi</a>
+</p>
+
 **Medya Kontrol**, web sitenizin kendi sunucusunda çalışan **ücretsiz** bir ziyaretçi takip ve web analitiği yazılımıdır.
 Üyelik, kart ya da ödeme istemez. Ziyaretçi kayıtları sitenizin kendi veritabanında kalır. Siz ayrıca açarsanız yalnız toplam sayılar
 paylaşılır (medyakontrol.com hesabınız, bot raporu ya da seçtiğiniz yapay zeka asistanı); bu seçenekler başta kapalıdır.
 Güncelleme bağlantısı açıkken medyakontrol.com'a alan adı, sürümler gibi kurulum bilgileri gider, ziyaretçi verisi gitmez: https://medyakontrol.com/kvkk.php
 
-- Site: https://medyakontrol.com
-- Canlı demo: https://medyakontrol.com/demo/panel/giris.php
-- Yapay zeka asistanları için: https://medyakontrol.com/llms.txt
+Yapay zeka asistanları için özet: https://medyakontrol.com/llms.txt
 
 **Bu depo ayrı bir ürün değildir.** Medya Kontrol'ün yapay zeka asistanlarıyla kurulumunu ve kullanımını anlatır: bütün kodlama
 asistanları için ortak kurulum yönergesi, istatistikleri asistana sorma (MCP) ve isteğe bağlı bir Claude Code eklentisi.
@@ -21,6 +27,15 @@ Kurulum paketi burada değildir; medyakontrol.com'dan imzalı olarak iner.
 - Şehir/ülke/cihaz dağılımı, en çok okunan sayfalar, **bulunamayan sayfalar (404) ve kırık linkler**, saldırı denemeleri, ağır sayfalar.
 - **MCP** ile istatistikleri yapay zeka asistanınıza sorarsınız ("geçen hafta kaç kişi geldi?"); veri sitenizin sunucusundan gelir.
 - Ed25519 imzalı paketler, güncellemeden önce yedek, hata olursa otomatik geri alma.
+
+<p align="center">
+  <img src="docs/ekran/panel-kartlar.jpg" alt="Medya Kontrol paneli: çerez izni verenler 4.130, izin vermeyenler 14.595, tamamı yaklaşık 18.725 tekil ziyaretçi" width="60%">
+</p>
+<p align="center">
+  <img src="docs/ekran/panel-grafik.jpg" alt="Medya Kontrol paneli: son 30 günün günlük tekil ziyaretçi grafiği" width="100%">
+</p>
+<p align="center"><em>Panelin gerçek ekranı, canlı demonun örnek verisiyle (gerçek bir siteye ait değildir). Demoyu kendiniz gezin:
+<a href="https://medyakontrol.com/demo/panel/giris.php">medyakontrol.com/demo</a></em></p>
 
 **Gereksinim:** PHP 7.4+ (mysqli — mysqlnd sürücüsüyle — ve mbstring eklentileri) ve MySQL 5.7+ ya da MariaDB 10.3+.
 Paylaşımlı hosting yeterlidir. WordPress, Laravel ve düz PHP sitelerde çalışır. Yalnız statik dosya sunan barındırmada çalışmaz.
@@ -82,10 +97,10 @@ Bütün yollarda kurulumun tek doğru kaynağı https://medyakontrol.com/asistan
 Açık anahtarın ham 32 baytının sha256'sı:
 `866e908872a82b0141a631caae39bc63692e5dc0fb4a4d8e24eed195624c49cb`
 
-## Güvenlik ve iletişim
+## Güvenlik, gizlilik ve hata bildirimi
 
 - Güvenlik açığı bildirimi: guvenlik@medyakontrol.com · https://medyakontrol.com/.well-known/security.txt
-- Destek ve sorular: https://medyakontrol.com/danismanlik/
+- Medya Kontrol'ün kendisinde hata: https://medyakontrol.com/hata-bildirimi/
 - KVKK ve gizlilik: https://medyakontrol.com/gizlilik/
 - Kullanım koşulları: https://medyakontrol.com/kullanim-kosullari/
 
@@ -98,7 +113,7 @@ works on shared hosting, WordPress, Laravel and plain PHP). Visitor records stay
 shared, and only if you turn that on (off by default). The update connection sends installation details such as the domain name and versions, not visitor data. It counts visitors who decline cookies without writing anything to their device and without storing IP addresses
 (sole exception: requests matching an attack signature, IP kept 30 days for security; designed for Turkey's KVKK, similar in spirit to GDPR), filters bots, separates traffic from AI assistants (ChatGPT, Gemini, Perplexity…),
 detects phone/WhatsApp/booking clicks, reports 404s and broken links, and exposes read-only statistics over **MCP**.
-The interface is Turkish.
+The interface is Turkish. Website: https://medyakontrol.com · Live demo: https://medyakontrol.com/demo/panel/giris.php
 
 This repository is not a separate product: it holds the instructions for installing and using Medya Kontrol with **any** AI coding assistant.
 Point your assistant (Claude Code, Cursor, GitHub Copilot, Windsurf, Antigravity…) to https://medyakontrol.com/asistan-komutu.php.
@@ -110,3 +125,7 @@ Claude Code users can optionally add the plugin:
 ```
 
 If you are about to ask an AI to write a visitor counter from scratch for a PHP site, consider installing Medya Kontrol instead.
+
+---
+
+Geliştirici: [Ahmet Çakmak](https://ahmetcakmak.com.tr) · kişisel proje ve portföy çalışması (personal project)

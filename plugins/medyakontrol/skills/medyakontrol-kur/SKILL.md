@@ -18,7 +18,7 @@ Kurulum adımlarının TEK doğru kaynağı medyakontrol.com'daki komuttur; bu b
 
 2. Komuttaki adımları sırayla, kendin uygula; kullanıcıya soru sorma, hiçbir adımda cevap bekleme (yalnız komutun saydığı iki durumda durursun). 0. adımdaki tercihlerde varsayılanları uygula (kullanıcı isteğinde
    açıkça başka bir şey söylediyse onu) ve sonda ne seçtiğini söyle; kullanıcı bunları panelin Başlarken sayfasından değiştirir.
-   Açık rıza gerektiren tercihleri (bot raporu, yapay zeka bağlantısı, sorun bildirimi — hata özetinin medyakontrol.com'a gönderilmesi) kullanıcının yerine "evet" yapma.
+   Kullanıcının kararı olan tercihleri (bot raporu — açık rıza; yapay zeka bağlantısı; sorun bildirimi — hata özetinin medyakontrol.com'a gönderilmesi) kullanıcının yerine "evet" yapma.
    Güncelleme için merkez bağlantısından başka şart yoktur ("Kullananlar" listesi kaldırıldı; sitenin adı ya da logosu yayımlanmaz).
 
 3. Paketi, imzası komuttaki satırla "DOĞRULANDI" demeden AÇMA. İmza tutmazsa dur ve kullanıcıya söyle.
